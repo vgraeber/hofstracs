@@ -1,0 +1,29 @@
+<App title="CSC 190 Project">
+  <Screen name="Animal">
+    <VerticalStack>
+      <HorizontalStack>
+        <Text id="animal" bold="true" size="20"/>
+      </HorizontalStack>
+      <HorizontalStack spacing="25">
+        <Button onClick="is_cat">Cat</Button>
+        <Button onClick="is_dog">Dog</Button>
+        <Button onClick="is_horse">Horse</Button>
+        <Button onClick="is_pony">Pony</Button>
+      </HorizontalStack>
+      <HorizontalStack spacing="5">
+        <Text>This is a... </Text>
+        <Text id="answer"/>
+      </HorizontalStack>
+      <Button onClick="submit_answer">Submit</Button>
+      <HorizontalStack>
+        <Text id="error"/>
+      </HorizontalStack>
+    </VerticalStack>
+  </Screen>
+  <Screen name="Result">
+    <VerticalStack>
+      <Text id="result"/>
+      <Button onClick="new_animal">Continue</Button>
+    </VerticalStack>
+  </Screen>
+</App>
