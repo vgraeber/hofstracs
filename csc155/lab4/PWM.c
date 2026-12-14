@@ -30,7 +30,6 @@ extern void setPWMFreq(int freq) {
   prescaleval /= (float)freq;
   prescaleval -= 1.0;
   int prescale = floor(prescaleval + 0.5);
-
   int oldmode = readU8(__MODE1);
   int newmode = (oldmode & 0x7F) | 0x10;
   write8(__MODE1, newmode);
@@ -41,8 +40,17 @@ extern void setPWMFreq(int freq) {
 }
 
 extern void setPWM(int channel, int on, int off) {
-  write8(__LED0_ON_L+4*channel, on & 0xFF);
-  write8(__LED0_ON_H+4*channel, on >> 8);
-  write8(__LED0_OFF_L+4*channel, off & 0xFF);
-  write8(__LED0_OFF_H+4*channel, off >> 8);
+  write8(__LED0_ON_L + 4*channel, on & 0xFF);
+  write8(__LED0_ON_H + 4*channel, on >> 8);
+  write8(__LED0_OFF_L + 4*channel, off & 0xFF);
+  write8(__LED0_OFF_H + 4*channel, off >> 8);
 }
+
+/* for code comparison only, actual function is at the top of the file
+extern void setAllPWM(int on, int off) {
+  write8(__ALL_LED_ON_L, on & 0xFF);
+  write8(__ALL_LED_ON_H, on >> 8);
+  write8(__ALL_LED_OFF_L, off & 0xFF);
+  write8(__ALL_LED_OFF_H, off >> 8);
+}
+*/

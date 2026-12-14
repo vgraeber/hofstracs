@@ -10,20 +10,15 @@ from Adafruit_MotorHAT import Adafruit_MotorHAT
 
 
 class Robot(object):
-    def __init__(self, addr=0x60, left_id=1, right_id=2, left_trim=0, right_trim=0,
-                 stop_at_exit=True):
+    def __init__(self, addr=0x60, left_id=1, right_id=2, left_trim=0, right_trim=0, stop_at_exit=True):
         """Create an instance of the robot.  Can specify the following optional
         parameters:
          - addr: The I2C address of the motor HAT, default is 0x60.
          - left_id: The ID of the left motor, default is 1.
          - right_id: The ID of the right motor, default is 2.
-         - left_trim: Amount to offset the speed of the left motor, can be positive
-                      or negative and use useful for matching the speed of both
-                      motors.  Default is 0.
+         - left_trim: Amount to offset the speed of the left motor, can be positive or negative and use useful for matching the speed of both motors.  Default is 0.
          - right_trim: Amount to offset the speed of the right motor (see above).
-         - stop_at_exit: Boolean to indicate if the motors should stop on program
-                         exit.  Default is True (highly recommended to keep this
-                         value to prevent damage to the bot on program crash!).
+         - stop_at_exit: Boolean to indicate if the motors should stop on program exit.  Default is True (highly recommended to keep this value to prevent damage to the bot on program crash!).
         """
         # Initialize motor HAT and left, right motor.
         self._mh = Adafruit_MotorHAT(addr)

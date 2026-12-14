@@ -27,8 +27,12 @@ void initMotors();
 
 void initHat();
 
+void setPin(unsigned char pin, unsigned char value);
+
+motor getMotor(int num);
+
 void run(unsigned char command, unsigned char motorID);
 
-void setPin(unsigned char pin, unsigned char value);
+void setSpeed(int speed, unsigned char motorID);
 
 #endif

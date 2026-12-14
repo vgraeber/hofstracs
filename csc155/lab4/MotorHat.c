@@ -22,31 +22,47 @@ extern void initMotors() {
 }
 
 extern void initHat() {
+  initMotors();
   PWMInit(0x60);
   setPWMFreq(1600);
 }
 
-extern void run(unsigned char command, unsigned char motorID) {
-  if (command == FORWARD) {
-    motors[motorID].pwm = setPin(IN2pin, 0);
-    motors[motorID].pwm = setPin(IN1pin, 1);
-  } else if (command == BACKWARD) {
-    motors[motorID].pwm = setPin(IN1pin, 0);
-    motors[motorID].pwm = setPin(IN2pin, 1);
-  } else if (command == RELEASE) {
-    motors[motorID].pwm = setPin(IN1pin, 0);
-    motors[motorID].pwm = setPin(IN2pin, 0);
+extern void setPin(unsigned char pin, unsigned char value) {
+  if (pin < 0) or (pin > 15) {
+    print('PWM pin must be between 0 and 15 inclusive');
+  } else if (value != 0) and (value != 1) {
+    print('Pin value must be 0 or 1!');
+  } else if (value == 0) {
+    setPWM(pin, 0, 4096);
+  } else if (value == 1) {
+    setPWM(pin, 4096, 0);
   }
 }
 
-extern void setPin(unsigned char pin, unsigned char value) {
-  if (pin < 0) or (pin > 15) {
-      raise NameError('PWM pin must be between 0 and 15 inclusive');
-  } else if (value != 0) and (value != 1) {
-      raise NameError('Pin value must be 0 or 1!');
-  } else if (value == 0) {
-      setPWM(pin, 0, 4096);
-  } else if (value == 1) {
-      setPWM(pin, 4096, 0);
+extern motor getMotor(int num) {
+  if (num < 1) or (num > 4):
+    print('MotorHAT Motor must be between 1 and 4 inclusive')
+  return motors[num-1]
+}
+
+extern void run(unsigned char command, unsigned char motorID) {
+  if (command == FORWARD) {
+    setPin(motors[motorID].in2, 0);
+    setPin(motors[motorID].in1, 1);
+  } else if (command == BACKWARD) {
+    setPin(motors[motorID].in1, 0);
+    setPin(motors[motorID].in2, 1);
+  } else if (command == RELEASE) {
+    setPin(motors[motorID].in1, 0);
+    setPin(motors[motorID].in2, 0);
   }
+}
+
+extern void setSpeed(int speed, unsigned char motorID) {
+  if (speed < 0) {
+    speed = 0;
+  } else if (speed > 255) {
+    speed = 255;
+  }
+  setPWM(motors[motorID].pwm, 0, speed*16);
 }

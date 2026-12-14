@@ -40,7 +40,6 @@ This library will be needed by the MotorHat.h library.
 #define __INVRT			0x10
 #define __OUTDRV		0x04
 
-
 void setAllPWM(int on, int off);
 
 void PWMInit(unsigned int address);

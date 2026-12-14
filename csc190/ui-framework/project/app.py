@@ -6,28 +6,29 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from minui import App
 
-temp = open("project/cat.txt", 'r')
+temp = open("project/cats.txt", 'r')
 cats = temp.read()
 cats = cats.split('\n')
 temp.close()
 
-temp = open("project/dog.txt", 'r')
+temp = open("project/dogs.txt", 'r')
 dogs = temp.read()
 dogs = dogs.split('\n')
 temp.close()
 
-temp = open("project/horse.txt", 'r')
+temp = open("project/horses.txt", 'r')
 horses = temp.read()
 horses = horses.split('\n')
 temp.close()
 
-temp = open("project/pony.txt", 'r')
+temp = open("project/ponies.txt", 'r')
 ponies = temp.read()
 ponies = ponies.split('\n')
 temp.close()
 
 animals = cats + dogs + horses + ponies
 numAnimals = [len(cats), len(dogs), len(horses), len(ponies)]
+progress = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 def get_rand_animal():
   return random.randint(0, len(animals))
@@ -37,6 +38,7 @@ def new_animal(app):
   currAnimal = get_rand_animal()
   app.set("animal", animals[currAnimal])
   app.set("answer", "")
+  app.set("progressAnimal", f"{progress[0]}/10")
   app.show_screen("Animal")
 
 def is_cat(app):
@@ -74,10 +76,14 @@ def submit_answer(app):
     return
   realAnswer = get_real_answer()
   animal = app.get("animal")
+  progress[0] += 1
   if (answer == realAnswer):
     app.set("result", f"You were correct! The {animal} is a {realAnswer}!")
+    progress[progress[0]] += 1
   else:
     app.set("result", f"You were incorrect. The {animal} is a {realAnswer}.")
+    progress[progress[0]] += 2
+  app.set("progress", f"{progress[0]}/10")
   app.show_screen("Result")
 
 if __name__ == "__main__":
@@ -94,6 +100,5 @@ if __name__ == "__main__":
       "submit_answer": submit_answer,
     },
   )
-  app.build()
-  new_animal(app)
+  app.show_screen("Start")
   app.run()
