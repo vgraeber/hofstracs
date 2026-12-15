@@ -17,11 +17,11 @@ extern void PWMInit(unsigned int address) {
   setAllPWM(0, 0);
   write8(__MODE2, __OUTDRV);
   write8(__MODE1, __ALLCALL);
-  sleep(0.005);
+  bcm2835_delay(5);
   char mode1 = readU8(__MODE1);
   mode1 = mode1 & ~__SLEEP;
   write8(__MODE1, mode1);
-  sleep(0.005);
+  bcm2835_delay(5);
 }
 
 extern void setPWMFreq(int freq) {
@@ -35,7 +35,7 @@ extern void setPWMFreq(int freq) {
   write8(__MODE1, newmode);
   write8(__PRESCALE, (int)(floor(prescale)));
   write8(__MODE1, oldmode);
-  sleep(0.005);
+  bcm2835_delay(5);
   write8(__MODE1, oldmode | 0x80);
 }
 
