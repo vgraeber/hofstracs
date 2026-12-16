@@ -1,0 +1,345 @@
+Aberdeen Angus
+Abergele
+Abigar
+Abondance
+Abyssinian Shorthorned Zebu
+Aceh
+Achham
+Adamawa
+Adaptaur
+Afar
+Africangus
+Afrikaner
+Agerolese
+Alambadi
+Alatau
+Albera
+Alderney
+Alentejana
+Aleutian Wild Cattle
+Aliad Dinka
+Alistana-Sanabresa
+Allmogekor
+American Angus
+American Breed
+American Brown Swiss
+American Milking Devon
+American White Park
+Amerifax
+Amrit Mahal
+Amsterdam Island
+Anatolian Black
+Andalusian Black
+Angeln
+Ankole
+Ankole-Watusi
+Arado
+Argentine Criollo
+Armorican
+Arouquesa
+Asturian Mountain
+Asturian Valley
+Aubrac
+Aulie-Ata
+Aure et Saint-Girons
+Australian Braford
+Australian Brangus
+Australian Charbray
+Australian Friesian Sahiwal
+Australian Lowline
+Australian Milking Zebu
+Ayrshire
+Bachaur
+Baherie
+Bakosi
+Balancer
+Baoule
+Bargur
+Barrosã
+Barzona
+Bazadaise
+Beefalo
+Beefmaster
+Begayt
+Belgian Blue
+Belgian Red
+Belmont Red
+Belted Galloway
+Betizu
+Bianca Modenese
+Blaarkop
+Blonde d'Aquitaine
+Blue Albion
+Blue Grey
+Bohuskulla
+Bonsmara
+Boran
+Boškarin
+Braford
+Brahman
+Brangus
+Braunvieh
+Brava
+Bretonne Pie Noir
+British Friesian
+British White
+Brown Carpathian
+Brown Caucasian
+Brown Swiss
+Bue Lingo
+Burlina
+Bushuyev
+Butana
+Buša
+Cachena
+Camargue
+Campbell Island
+Canadian Speckle Park
+Canadienne
+Canchim
+Caracu
+Carinthian Blondvieh
+Carora
+Casanareño
+Charolais
+Chianina
+Chillingham
+Chinese Black Pied
+Chino Santandereano
+Cholistani
+Cika
+Corriente
+Crioulo Lageano
+Dairy Shorthorn
+Dajal
+Dangi
+Danish Jersey
+Danish Red
+Deoni
+Devon
+Dexter
+Dhanni
+Doayo
+Drakensberger
+Droughtmaster
+Dwarf Lulu
+Dølafe
+Eastern Finncattle
+English Longhorn
+Ennstaler Bergscheck
+Estonian Red
+Finncattle
+Finnish Ayrshire
+Fjäll
+Fleckvieh
+Florida Cracker
+Fogera
+French Simmental
+Fribourgeoise
+Galician Blond
+Galloway
+Gangatiri
+Gaolao
+Garvonesa
+Gelbvieh
+Georgian Mountain
+German Angus
+German Black Pied
+German Black Pied Dairy
+German Red Pied
+Gir
+Glamorgan
+Glan
+Gloucester
+Greek Shorthorn
+Greyman
+Guernsey
+Guzerá
+Hallikar
+Hanwoo
+Hariana
+Harzer Rotvieh
+Hays Converter
+Heck
+Herens
+Highland
+Hinterwald
+Holando-Argentino
+Holstein Friesian
+Hungarian Grey
+Icelandic
+Indo-Brazilian
+Irish Moiled
+Istoben
+Istrian
+Jamaica Hope
+Japanese Black
+Japanese Brown
+Japanese Polled
+Japanese Shorthorn
+Jarmelista
+Javari
+Jersey
+Jutland
+Kalmyk
+Kangayam
+Kankrej
+Kasaragod Dwarf
+Kathiawadi
+Kazakh Whiteheaded
+Kenana
+Kenkatha
+Kerry
+Kherigarh
+Khillari
+Kostroma
+Krishna Valley
+Kurgan
+Kuri
+La Reina
+Latvian Brown
+Latvian Danish Red
+Lebedyn
+Limia
+Limousin
+Lincoln Red
+Lithuanian Red
+Lohani
+Lourdais
+Lucerna
+Luing
+Madura
+Maine-Anjou
+Malnad Gidda
+Malvi
+Maraîchine
+Marchigiana
+Maremmana
+Marinhoa
+Maronesa
+Menorquina
+Mertolenga
+Meuse-Rhine-Issel
+Mewati
+Milking Shorthorn
+Minhota
+Mirandesa
+Mirkadim
+Monchina
+Mongolian
+Montbéliarde
+Murboden
+Murnau-Werdenfels
+Murray Grey
+N'Dama
+Nagori
+Negra Andaluza
+Nelore
+Nguni
+Nimari
+Normande
+North Bengal Grey
+Northern Finncattle
+Norwegian Red
+Ongole
+Original Simmental
+Pajuna
+Palmera
+Pantaneiro
+Parthenaise
+Pasiega
+Pembroke
+Pie Rouge des Plaines
+Piedmontese
+Pineywoods
+Pirenaica
+Podolica
+Polish Red
+Poll Shorthorn
+Polled Hereford
+Polled Shorthorn
+Ponwar
+Preta
+Prim'Holstein
+Pulikulam
+Punganur
+Pustertaler Sprinzen
+Ramo Grande
+Randall
+Raramuri Criollo
+Rathi
+Raya
+Red Angus
+Red Brangus
+Red Chittagong
+Red Fulani
+Red Gorbatov
+Red Holstein
+Red Kandhari
+Red Mingrelian
+Red Poll
+Red Sindhi
+Riggit Galloway
+Ringamåla
+Romanian Bălțata
+Romosinuano
+Russian Black Pied
+Rätisches Grauvieh
+Sahiwal
+Salers
+Sanga
+Santa Gertrudis
+Sayaguesa
+Selembu
+Senepol
+Shetland
+Shorthorn
+Sibi Bhagnari
+Siboney de Cuba
+Simmental
+Siri
+South Devon
+Spanish Fighting Bull
+Speckle Park
+Square Meater
+Swedish Friesian
+Swedish Polled
+Swedish Red Pied
+Swedish Red Polled
+Swedish Red-and-White
+Tarentaise
+Tasmanian Grey
+Telemark
+Texas Longhorn
+Texon
+Tharparkar
+Tudanca
+Tuli
+Tulim
+Tux-Zillertal
+Tyrol Grey
+Ukrainian Grey
+Umblachery
+Valdostana Castana
+Valdostana Pezzata Nera
+Valdostana Pezzata Rossa
+Vaynol
+Vechur
+Velazquez
+Vianesa
+Volinian Beef
+Vorderwald
+Vosgienne
+Väneko
+Waguli
+Wangus
+Welsh Black
+Western Finncattle
+White Fulani
+White Park
+Whitebred Shorthorn
+Yakutian
+Yanbian
+Yurino
+Évolène
+Żubroń

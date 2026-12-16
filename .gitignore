@@ -3,6 +3,7 @@
 *.o
 *.run
 *.fake
+*.pyc
 __pycache__
 *_donotgit*
 csc112/hofbus-tester

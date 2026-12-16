@@ -1,0 +1,86 @@
+<App title="CSC 190 Project">
+  <Screen name="Start">
+    <VerticalStack>
+      <Text>Try to guess what type of animal each breed name is!</Text>
+      <Button onClick="new_animal">Play Game</Button>
+    </VerticalStack>
+  </Screen>
+  <Screen name="Animal">
+    <VerticalStack>
+      <Button onClick="show_score">My Score</Button>
+      <Text id="progressAnimal"/>
+      <HorizontalStack>
+        <Text id="animal" size="20" bold="true"/>
+      </HorizontalStack>
+      <HorizontalStack spacing="25">
+        <Button onClick="is_cat">Cat</Button>
+        <Button onClick="is_chicken">Chicken</Button>
+        <Button onClick="is_cow">Cow</Button>
+        <Button onClick="is_dog">Dog</Button>
+        <Button onClick="is_donkey">Donkey</Button>
+        <Button onClick="is_duck">Duck</Button>
+        <Button onClick="is_horse">Horse</Button>
+        <Button onClick="is_pig">Pig</Button>
+        <Button onClick="is_rabbit">Rabbit</Button>
+      </HorizontalStack>
+      <HorizontalStack spacing="5">
+        <Text>This is a... </Text>
+        <Text id="answer"/>
+      </HorizontalStack>
+      <Button onClick="submit_answer">Submit</Button>
+      <HorizontalStack>
+        <Text id="error"/>
+      </HorizontalStack>
+    </VerticalStack>
+  </Screen>
+  <Screen name="Result">
+    <VerticalStack>
+      <Button onClick="show_score">My Score</Button>
+      <Text id="progress"/>
+      <Text id="result"/>
+      <Button onClick="new_animal">Continue</Button>
+    </VerticalStack>
+  </Screen>
+  <Screen name="Score">
+    <VerticalStack>
+      <Button onClick="go_back">Back</Button>
+      <Text id="score">Your score so far:</Text>
+      <HorizontalStack spacing="5">
+        <Text>Cats: </Text>
+        <Text id="catScore"/>
+      </HorizontalStack>
+      <HorizontalStack spacing="5">
+        <Text>Chickens: </Text>
+        <Text id="chickenScore"/>
+      </HorizontalStack>
+      <HorizontalStack spacing="5">
+        <Text>Cows: </Text>
+        <Text id="cowScore"/>
+      </HorizontalStack>
+      <HorizontalStack spacing="5">
+        <Text>Dogs: </Text>
+        <Text id="dogScore"/>
+      </HorizontalStack>
+      <HorizontalStack spacing="5">
+        <Text>Donkeys: </Text>
+        <Text id="donkeyScore"/>
+      </HorizontalStack>
+      <HorizontalStack spacing="5">
+        <Text>Ducks: </Text>
+        <Text id="duckScore"/>
+      </HorizontalStack>
+      <HorizontalStack spacing="5">
+        <Text>Horses: </Text>
+        <Text id="horseScore"/>
+      </HorizontalStack>
+      <HorizontalStack spacing="5">
+        <Text>Pigs: </Text>
+        <Text id="pigScore"/>
+      </HorizontalStack>
+      <HorizontalStack spacing="5">
+        <Text>Rabbits: </Text>
+        <Text id="rabbitScore"/>
+      </HorizontalStack>
+    </VerticalStack>
+  </Screen>
+</App>

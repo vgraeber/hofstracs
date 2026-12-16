@@ -1,0 +1,43 @@
+<App title="CSC 190 Project">
+  <Screen name="Start">
+    <VerticalStack>
+      <Text>Try to guess what type of animal each breed name is!</Text>
+      <Button id="start" on_click="new_animal">Play Game</Button>
+    </VerticalStack>
+  </Screen>
+  <Screen name="Animal">
+    <VerticalStack>
+      <Button id="score1" on_click="show_score">My Score</Button>
+      <HorizontalStack>
+        <Text id="animal" size="20" bold="true"/>
+      </HorizontalStack>
+      <List id="answers" for="listData" direction="horizontal" spacing="15">
+          <Button id="animalName" on_click="is_answer">{nameTitle}</Button>
+      </List>
+      <HorizontalStack spacing="5">
+        <Text>This is a... </Text>
+        <Text id="answer"/>
+      </HorizontalStack>
+      <Button id="submit" on_click="submit_answer">Submit</Button>
+      <HorizontalStack>
+        <Text id="error"/>
+      </HorizontalStack>
+    </VerticalStack>
+  </Screen>
+  <Screen name="Result">
+    <VerticalStack spacing="20">
+      <Button id="score2" on_click="show_score">My Score</Button>
+      <Text id="result"/>
+      <Button id="continue" on_click="new_animal">Continue</Button>
+    </VerticalStack>
+  </Screen>
+  <Screen name="Score">
+    <VerticalStack>
+      <Button id="back" on_click="go_back">Back</Button>
+      <Text>Your score so far:</Text>
+      <List id="scores" for="listData">
+        <Text id="animalScore">{nameTitlePlural}: {correct}/{total}</Text>
+      </List>
+    </VerticalStack>
+  </Screen>
+</App>
