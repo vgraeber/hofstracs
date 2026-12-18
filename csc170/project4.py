@@ -1,50 +1,62 @@
 import sys
 import psycopg
 from psycopg.rows import dict_row
-from psycopg import sql
+from datetime import datetime, timezone
     
 def getUid(cursor, uinname):
   cursor.execute("SELECT id FROM users WHERE username = %s", (uinname,))
   for row in cursor.fetchall():
     return row["id"]
 
-def getFollows(cursor, uid):
-  cursor.execute("SELECT following_id FROM follows WHERE user_id = %s", (uid,))
-  following = (uid,)
-  for row in cursor.fetchall():
-    following = following + (row['following_id'],)
-  return following
+def getNumFollowers(cursor, uid):
+  return cursor.execute("SELECT COUNT(*) AS numfollowers FROM follows WHERE following_id = %s", (uid,)).fetchone()["numfollowers"]
 
-def getFeed(cursor, following):
-  query = sql.SQL("SELECT id, posted_by_id, post, timestamp FROM posts WHERE posted_by_id IN ({}) ORDER BY timestamp DESC LIMIT 100").format(sql.SQL(', ').join(sql.Placeholder() * len(following)))
-  cursor.execute(query, following)
-  feed = []
+def getPosts(cursor, uid):
+  curTime = datetime.now(timezone.utc)
+  cursor.execute("SELECT posted_by_id, timestamp, id, post FROM posts WHERE posted_by_id = %s AND (%s - timestamp) < INTERVAL '30' DAY ORDER BY timestamp DESC", (uid, curTime,))
+  posts = []
   for row in cursor.fetchall():
-    cursor.execute("SELECT commented_by_id, comment, timestamp FROM comments WHERE under_post_id = %s ORDER BY timestamp DESC", (row["id"],))
+    posts.append(row)
+  return posts
+
+def getComments(cursor, posts):
+  for i in range(len(posts)):
+    cursor.execute("SELECT commented_by_id, comment, timestamp FROM comments WHERE under_post_id = %s ORDER BY timestamp DESC", (posts[i]["id"],))
     comments = []
-    for row2 in cursor.fetchall():
-      comments.append(row2)
-    row["comments"] = comments
-    feed.append(row)
-  return feed
+    for row in cursor.fetchall():
+      comments.append(row)
+    posts[i]["comments"] = comments
+  return posts
+
+def getNumComments(post):
+  return len(post["comments"])
 
 def getUsername(cursor, uid):
   return cursor.execute("SELECT username from users WHERE id = %s", (uid,)).fetchone()["username"]
 
-def formatFeed(cursor, feed):
-  formattedFeed = []
-  for post in feed:
-    posterUsername = getUsername(cursor, post["posted_by_id"])
-    formattedPost = "\n" + posterUsername + "\n" + post["timestamp"].strftime("%a %b %d, %Y %I:%M%p") + "\n\n" + post["post"] + "\n-"
-    for comment in post["comments"]:
-      commentUsername = getUsername(cursor, comment["commented_by_id"])
-      formattedPost += "\n\t" + commentUsername + "\n\t" + comment["timestamp"].strftime("%a %b %d, %Y %I:%M%p") + "\n\n\t" + comment["comment"] + "\n"
-    formattedPost += "-"
-    formattedFeed.append(formattedPost)
-  return formattedFeed
+def formatPosts(cursor, posts):
+  formattedPosts = []
+  if (len(posts) < 1):
+    formattedPosts.append("\nThis user has no posts.")
+  else:
+    formattedPosts = []
+    posterUsername = getUsername(cursor, posts[0]["posted_by_id"])
+    for post in posts:
+      formattedPost = "\n" + posterUsername + "\n" + post["timestamp"].strftime("%a %b %d, %Y %I:%M%p") + "\n\n" + post["post"] + "\n-"
+      for comment in post["comments"]:
+        commentUsername = getUsername(cursor, comment["commented_by_id"])
+        formattedPost += "\n\t" + commentUsername + "\n\t" + comment["timestamp"].strftime("%a %b %d, %Y %I:%M%p") + "\n\n\t" + comment["comment"] + "\n"
+      formattedPost += "-"
+      formattedPosts.append(formattedPost)
+  return formattedPosts
 
-def printformattedFeed(formattedFeed):
-  for formattedPost in formattedFeed:
+def printMetrics(numFollowers, formattedPosts):
+  s = 's'
+  if (numFollowers == 1):
+    s = ''
+  headerText = "This user has " + str(numFollowers) + " follower" + s + ".\n\nTheir top 10 most commented-on posts from the last 30 days are:"
+  print(headerText)
+  for formattedPost in formattedPosts:
     print(formattedPost)
 
 def main():
@@ -59,12 +71,11 @@ def main():
         if (uid is None):
           print("User not found.")
         else:
-          following = getFollows(cursor, uid)
-          feed = getFeed(cursor, following)
-          if (not feed):
-            print("Your feed is empty. Try following some people or making some posts.")
-          else:
-            formattedFeed = formatFeed(cursor, feed)
-            printformattedFeed(formattedFeed)
+          numFollowers = getNumFollowers(cursor, uid)
+          posts = getPosts(cursor, uid)
+          posts = getComments(cursor, posts)
+          posts.sort(reverse=True, key=getNumComments)
+          formattedPosts = formatPosts(cursor, posts[:10])
+          printMetrics(numFollowers, formattedPosts)
 
 main()
