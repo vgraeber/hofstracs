@@ -1,4 +1,4 @@
-<App title="CSC 190 Project">
+<App title="Animal Guesser">
   <Screen name="Start">
     <VerticalStack>
       <Text>Try to guess what type of animal each breed name is!</Text>

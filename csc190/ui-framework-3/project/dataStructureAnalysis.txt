@@ -1,0 +1,5 @@
+I am using a list and list of dictionaries to store my application's data. 
+The list of dictionaries works in constant time because everything is is in one place and I only need to iterate through the list once to get the data I need and update it.
+The list only used as a data bank to pick from randomly.
+The randomizer funtion used is a python library and assumed to operate in constant time.
+These are the only operations my app uses.
